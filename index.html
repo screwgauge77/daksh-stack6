@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>daksh practice 3</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            background-color: white;
+            border: 2px solid #333;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin: 0 0 20px 0;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .drawing-canvas {
+            border: 2px solid #333;
+            background-color: #f9f9f9;
+            cursor: crosshair;
+            display: block;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SVG Drawing Tool</h1>
+        
+        <svg id="drawingCanvas" class="drawing-canvas" width="600" height="400">
+            <!-- Drawing elements will be added here dynamically -->
+        </svg>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('drawingCanvas');
+        
+        let isDrawing = false;
+        let currentPath = null;
+        let pathData = '';
+
+        
+        canvas.addEventListener('mousedown', function(e) {
+            isDrawing = true;
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            
+            currentPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            currentPath.setAttribute('stroke', '#2196F3');
+            currentPath.setAttribute('stroke-width', '2');
+            currentPath.setAttribute('fill', 'none');
+            currentPath.setAttribute('stroke-linecap', 'round');
+            currentPath.setAttribute('stroke-linejoin', 'round');
+            
+            
+            pathData = `M ${x} ${y}`;
+            currentPath.setAttribute('d', pathData);
+            
+            canvas.appendChild(currentPath);
+        });
+
+        
+        canvas.addEventListener('mousemove', function(e) {
+            if (!isDrawing || !currentPath) return;
+            
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            
+            pathData += ` L ${x} ${y}`;
+            currentPath.setAttribute('d', pathData);
+        });
+
+        
+        canvas.addEventListener('mouseup', function() {
+            isDrawing = false;
+            currentPath = null;
+            pathData = '';
+        });
+
+        canvas.addEventListener('mouseleave', function() {
+            isDrawing = false;
+            currentPath = null;
+            pathData = '';
+        });
+    </script>
+</body>
+</html>
